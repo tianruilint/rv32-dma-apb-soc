@@ -27,6 +27,18 @@ This build confirms the firmware image and instruction encoding. It does not
 prove execution, the uncached buffer map, DMA behavior, or UART output; those
 need the integrated SoC simulation.
 
+`conv_main.c` builds `p2_conv_demo.mem` and `p2_conv_irq_demo.mem` for the
+convolution accelerator. The program fills a 64×32 image, runs the 3×3
+convolution in C on ordinary cached arrays (`conv3x3_sw`), runs the same job
+on the accelerator into the uncached window, and compares all 2048 bytes. It
+does this for two jobs (different bias and shift, ReLU off and on). A
+1024-byte DMA copy is started just before the first accelerator job so that
+the CPU, the DMA and the accelerator use the RAM port at the same time. The
+GPIO output register is written with 1, 2, 3 around the software and
+accelerator runs of the first job; the testbench counts clocks between them.
+The interrupt image services the accelerator and DMA interrupts in one ISR.
+It prints `P2_CONV_PASS` or `P2_CONV_FAIL` on the UART.
+
 The build also produces `p2_irq_demo.mem` with `P2_INTERRUPT_DEMO` enabled.
 That image installs a machine-mode trap handler, enables the external interrupt,
 services the APB timer and DMA sources, checks `mcause=0x8000000b`, acknowledges

@@ -46,6 +46,10 @@ def main():
     scenarios = json.loads((ROOT/"reports/p2_soc/system-stress/summary.json").read_text())
     if len(scenarios) != 9 or not all(x["passed"] for x in scenarios):
         raise SystemExit("All nine system scenarios are required")
+    conv_summary = ROOT/"reports/p2_soc/conv-system/summary.json"
+    conv_scenarios = json.loads(conv_summary.read_text())
+    if len(conv_scenarios) != 7 or not all(x["passed"] for x in conv_scenarios):
+        raise SystemExit("All seven accelerator system scenarios are required")
     reports = [line.split("report=", 1)[1].strip() for line in log.read_text().splitlines()
                if line.startswith("UPSTREAM_REGRESSION PASS report=")]
     if len(reports) != 1:
@@ -69,13 +73,14 @@ def main():
             raise SystemExit("Upstream regression patch changed: " + name)
         patch_inputs.append(patch)
     files = [ROOT/"Makefile", ROOT/"docs/warning_waivers.json", log, metadata_path,
-             ROOT/"reports/p2_soc/system-stress/summary.json", summary,
+             ROOT/"reports/p2_soc/system-stress/summary.json", conv_summary, summary,
              ROOT/"reports/p2_soc/upstream-manifest.json"]
     files.extend(patch_inputs)
     files.extend(summary.parent/(item["name"]+".log") for item in upstream["results"])
-    for folder in ("rtl", "tb", "scripts", "firmware/soc"):
+    for folder in ("rtl", "tb", "scripts", "firmware/soc", "dv", "pnr"):
         files.extend(p for p in (ROOT/folder).rglob("*") if p.is_file() and
-                     (p.suffix in {".sv", ".c", ".S", ".ld", ".py", ".sh", ".patch"} or p.name == "Makefile"))
+                     (p.suffix in {".sv", ".svh", ".c", ".S", ".ld", ".py", ".sh", ".patch",
+                                   ".mk", ".sdc"} or p.name == "Makefile"))
     manifest = json.loads((ROOT/"reports/p2_soc/upstream-manifest.json").read_text())
     check_upstream(manifest)
     pins = manifest["pins"]
@@ -84,6 +89,7 @@ def main():
               "exit_code": 0, "pins": pins,
               "upstream_summary": str(summary.relative_to(ROOT)),
               "system_scenarios": len(scenarios),
+              "conv_system_scenarios": len(conv_scenarios),
               "files": {p.relative_to(ROOT).as_posix(): sha(p) for p in sorted(set(files))}}
     RECORD.write_text(json.dumps(record, indent=2)+"\n")
     print(f"VERIFICATION_MANIFEST_PASS files={len(record['files'])} upstream={summary.relative_to(ROOT)}")

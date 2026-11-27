@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "reviewed_on": "2026-10-05",
+  "reviewed_on": "2026-11-16",
   "verilator": "5.050",
   "profiles": {
     "system": {
       "log": "reports/p2_soc/system-lint.log",
-      "raw_warning_count": 481,
+      "raw_warning_count": 479,
       "source_sha256": {
         "tb/soc_system_test.sv": "c20868532eba74719d5a889c802c54592736cd656a7228a871bbd005b9340888",
         "build/p2_upstream_hardened/rtl/friscv_bus_perf.sv": "999f7dfab81e043d33874b7cd6f988a29bb4c27b9afb2740b95fdda87e730d17",
@@ -2720,24 +2720,6 @@
         {
           "kind": "UNUSEDSIGNAL",
           "file": "build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv",
-          "line": 109,
-          "column": 28,
-          "message": "Signal is not used: 'slv0_start_addr'",
-          "count": 1,
-          "reason": "Constant per-source connectivity specializes address decoding; unreachable target range helpers and optional timeout/route helper wires are unused."
-        },
-        {
-          "kind": "UNUSEDSIGNAL",
-          "file": "build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv",
-          "line": 110,
-          "column": 28,
-          "message": "Signal is not used: 'slv0_end_addr'",
-          "count": 1,
-          "reason": "Constant per-source connectivity specializes address decoding; unreachable target range helpers and optional timeout/route helper wires are unused."
-        },
-        {
-          "kind": "UNUSEDSIGNAL",
-          "file": "build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv",
           "line": 111,
           "column": 28,
           "message": "Signal is not used: 'slv1_start_addr'",
@@ -4377,7 +4359,7 @@
     },
     "upstream-crossbar": {
       "log": "reports/p2_soc/upstream-xbar-lint.log",
-      "raw_warning_count": 142,
+      "raw_warning_count": 140,
       "source_sha256": {
         "build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_crossbar_lite_top.sv": "6a402a91060b629fc70945934efd0bca42b3fe91540a4f12237cc2a54b324ef3",
         "build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_mst_if.sv": "2856cd7829af2c50ac7b4e7433e1a3634a485c503595719e96481d5d06f99ace",
@@ -5584,24 +5566,6 @@
           "message": "Signal is not used: 'o_srst'",
           "count": 1,
           "reason": "AXI_SIGNALING=0, USER_SUPPORT=0 and no CDC/buffering on this interface exclude full-AXI attributes, USER payload and local clock/reset logic."
-        },
-        {
-          "kind": "UNUSEDSIGNAL",
-          "file": "build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv",
-          "line": 109,
-          "column": 28,
-          "message": "Signal is not used: 'slv0_start_addr'",
-          "count": 1,
-          "reason": "Constant per-source connectivity specializes address decoding; unreachable target range helpers and optional timeout/route helper wires are unused."
-        },
-        {
-          "kind": "UNUSEDSIGNAL",
-          "file": "build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv",
-          "line": 110,
-          "column": 28,
-          "message": "Signal is not used: 'slv0_end_addr'",
-          "count": 1,
-          "reason": "Constant per-source connectivity specializes address decoding; unreachable target range helpers and optional timeout/route helper wires are unused."
         },
         {
           "kind": "UNUSEDSIGNAL",

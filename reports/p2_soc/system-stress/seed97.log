@@ -389,5 +389,5 @@ PROTOCOL_COUNTS source1 AR/R=158/158 AW/B=159/159 stalls AW/W/AR/B/R=0/0/0/0/0
 PROTOCOL_COUNTS target0 AR/R=211/211 AW/B=152/152 stalls AW/W/AR/B/R=169/134/290/0/0
 PROTOCOL_COUNTS source0 AR/R=51/51 AW/B=0/0 stalls AW/W/AR/B/R=0/0/0/0/0
 - S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
-- Verilator: $finish at 84us; walltime 0.023 s; speed 3.643 ms/s
-- Verilator: cpu 0.023 s on 1 threads; allocated 8 MB
+- Verilator: $finish at 84us; walltime 0.109 s; speed 772.911 us/s
+- Verilator: cpu 0.072 s on 1 threads; allocated 8 MB

@@ -15,5 +15,5 @@ PASS dma_reset_each_memory_phase phases=5 recovery_copy=1
 IP_DMA_STRESS_PASS seed=20260925 random_jobs=27
 - tb/soc_dma_tb.sv:659: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
-- Verilator: $finish at 518us; walltime 0.036 s; speed 14.228 ms/s
-- Verilator: cpu 0.036 s on 1 threads; allocated 8 MB
+- Verilator: $finish at 518us; walltime 0.078 s; speed 6.650 ms/s
+- Verilator: cpu 0.060 s on 1 threads; allocated 8 MB

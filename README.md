@@ -2,8 +2,8 @@
 
 A simulation SoC that runs bare-metal C on the open-source
 [FRISCV](https://github.com/dpretet/friscv) RV32IM core. I added a DMA engine,
-an AXI-Lite-to-APB bridge, an APB timer, the SoC top level and address map,
-firmware, and the verification environment. While stress-testing the system
+an AXI-Lite-to-APB bridge, an APB timer, a 3×3 convolution accelerator, the
+SoC top level and address map, firmware, and the verification environment. While stress-testing the system
 I also found and patched several bugs in the third-party CPU and cache.
 
 ![Architecture](reports/evidence/architecture.png)
@@ -15,7 +15,11 @@ I also found and patched several bugs in the third-party CPU and cache.
 2. While the DMA copies, the CPU keeps reading RAM over the same crossbar.
 3. The CPU checks all 64 destination words plus the guard words on both
    sides, then prints `P2_DMA_PASS` over the UART.
-4. A second firmware image enables machine external interrupts. Timer and DMA
+4. A second program runs a signed 8-bit 3×3 convolution over a 64×32 image
+   twice: in C on the CPU, and on the accelerator, which reads the image from
+   RAM and writes the result back through its own bus port. The CPU compares
+   the two results byte by byte and prints `P2_CONV_PASS`.
+5. Interrupt builds of both programs enable machine external interrupts. Timer and DMA
    interrupts are handled by a shared C ISR, which check `mcause`, clear the source and
    return through `MRET`.
 
@@ -29,6 +33,7 @@ I also found and patched several bugs in the third-party CPU and cache.
 | DMA engine | this project: `rtl/soc/p2_dma.sv` |
 | AXI-Lite → APB bridge | this project: `rtl/soc/p2_axil_apb_bridge.sv` |
 | APB timer | this project: `rtl/p2_apb_timer.sv` |
+| Convolution accelerator, APB decoder | this project: `rtl/soc/p2_conv_accel.sv`, `p2_conv_datapath.sv`, `p2_apb_mux.sv` |
 | Firmware, testbenches, protocol checker, scripts | this project: `firmware/`, `tb/`, `scripts/` |
 | Fixes to FRISCV / crossbar test models | this project: `tb/upstream_friscv/*.patch`, applied to a build copy only |
 
@@ -52,7 +57,46 @@ forwards PSLVERR, and holds the AXI response under backpressure.
 one-shot modes, byte strobes, interrupt mask. A new expiry wins over a
 same-cycle W1C.
 
-Details and the memory map: [docs/DESIGN.md](docs/DESIGN.md).
+**Convolution accelerator.** Memory-to-memory int8 3×3 convolution with zero
+padding, bias, rounding shift, saturation and optional ReLU, for images up to
+64×64. Registers on APB behind the bridge; image data over a crossbar port,
+16 pixels per 128-bit beat. Three row buffers slide down the image; a
+three-stage data path computes `LANES` pixels per clock (1 to 16, 4 in the
+SoC). Register rules are the DMA's: busy-time writes and illegal
+configurations are refused with an error, and a hardware event wins over a
+same-cycle W1C.
+
+Details and the memory map: [docs/DESIGN.md](docs/DESIGN.md). Accelerator
+specification and results: [docs/CONV_ACCEL_SPEC.md](docs/CONV_ACCEL_SPEC.md).
+
+## Convolution accelerator results
+
+Measured in simulation and in a routed Nangate45 layout of the block alone.
+
+| | |
+| --- | --- |
+| 64×32 convolution in C on the CPU | 608,966 clocks |
+| Same job on the accelerator, including programming its registers | 3,137 clocks (194×) |
+| Layout, `LANES = 4` | 48,481 µm² standard cells, 2.0 ns clock met, 0 route DRC, LEC equivalent |
+| `LANES` 4 → 16 | 2.5× the area, job 20 % shorter |
+
+The ratio depends on the baseline: plain `-O2` C on a core whose memory
+instructions this project serialised, about 300 clocks per pixel. It is not
+a general statement about RISC-V software.
+
+Three things this block turned up:
+
+- **A timing path that was not in the arithmetic.** The first layout missed
+  2.0 ns in all five `LANES` configurations, and the worst path was the
+  configuration check (`W × H`, two 33-bit adds, range and overlap compares)
+  on its way to PSLVERR. Registering that result, which APB timing makes
+  safe, closed 2.0 ns everywhere. [pnr/README.md](pnr/README.md)
+- **A defect found by random UVM traffic.** An unaligned read returned an
+  error together with the register's contents; the directed test had only
+  checked reserved offsets.
+- **A redundant line found by mutation.** One of the one-line RTL mutants
+  survived, because the line it removed could never matter. The line went,
+  and the invariant behind it got its own test.
 
 ## Bugs found in the third-party RTL
 
@@ -96,7 +140,7 @@ Write-ups: [IP audit](docs/IP_BUG_AUDIT.md),
 
 ## Verification
 
-Latest complete release regression and regenerated evidence: **2026-10-06**.
+Latest complete release regression and regenerated evidence: **2026-11-16**.
 The [verification manifest](reports/p2_soc/verification-manifest.json) binds
 the exact source files, patches and raw results.
 
@@ -105,6 +149,11 @@ the exact source files, patches and raw results.
   injection (3 seeds).
 - 9 firmware-driven system scenarios on Verilator: baseline, 5 random-delay
   seeds, reset during DMA, and 2 interrupt scenarios.
+- Convolution accelerator: a Python reference model; a 10-group unit test
+  run for 5 `LANES` values × 3 seeds (140 jobs each); 27/27 one-line RTL
+  mutants caught; a UVM environment that reuses the timer's APB agent
+  (30/30 runs, every transfer and every output pixel checked); 7 system
+  scenarios with the CPU, the DMA and the accelerator sharing the RAM port.
 - A protocol checker on 8 bus interfaces: payload and VALID must stay stable
   until READY.
 - CPU fault regressions: 60 load/store-fault cases with younger instructions
@@ -123,7 +172,8 @@ Verilog 12.0 and a RISC-V GCC 13.2 toolchain.
 ```bash
 git clone --recurse-submodules https://github.com/tianruilint/rv32-dma-apb-soc.git
 cd rv32-dma-apb-soc
-make soc-system                  # the 9 system scenarios
+make soc-system                  # the 9 + 7 system scenarios
+make conv-units                  # accelerator unit tests
 bash scripts/run_release.sh      # everything (make verify), stops on first failure
 ```
 
@@ -134,7 +184,11 @@ bash scripts/run_release.sh      # everything (make verify), stops on first fail
 - RAM is a 1 MiB behavioural model. The DMA buffers are in an uncached region,
   with no cache coherence.
 - To keep faults precise, the patched CPU serialises memory instructions.
-- Simulation only: no FPGA, synthesis or timing results for the SoC.
+- The SoC is simulation only: no FPGA, synthesis or timing results for it.
+  The convolution accelerator alone has a routed layout
+  ([pnr/README.md](pnr/README.md)).
+- The accelerator handles one channel, 3×3, stride 1, widths in multiples of
+  16; its kernel is held in registers.
 
 ## License
 

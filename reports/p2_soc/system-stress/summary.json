@@ -5,7 +5,7 @@
     "reset_during_dma": false,
     "irq_mode": false,
     "command": [
-      "/home/terrylin/work/rv32-dma-apb-soc/build/p2_soc_obj/Vsoc_system_test",
+      "/mnt/d/projects/_clean/rv32-dma-apb-soc-conv/build/p2_soc_obj/Vsoc_system_test",
       "+PROGRAM_HEX=build/p2_soc_fw/p2_dma_demo.mem",
       "+RAM_STALL_SEED=0",
       "+TRACE_CSV=reports/evidence/system-baseline.csv"
@@ -23,7 +23,7 @@
     "reset_during_dma": false,
     "irq_mode": false,
     "command": [
-      "/home/terrylin/work/rv32-dma-apb-soc/build/p2_soc_obj/Vsoc_system_test",
+      "/mnt/d/projects/_clean/rv32-dma-apb-soc-conv/build/p2_soc_obj/Vsoc_system_test",
       "+PROGRAM_HEX=build/p2_soc_fw/p2_dma_demo.mem",
       "+RAM_STALL_SEED=1"
     ],
@@ -40,7 +40,7 @@
     "reset_during_dma": false,
     "irq_mode": false,
     "command": [
-      "/home/terrylin/work/rv32-dma-apb-soc/build/p2_soc_obj/Vsoc_system_test",
+      "/mnt/d/projects/_clean/rv32-dma-apb-soc-conv/build/p2_soc_obj/Vsoc_system_test",
       "+PROGRAM_HEX=build/p2_soc_fw/p2_dma_demo.mem",
       "+RAM_STALL_SEED=7",
       "+TRACE_CSV=reports/evidence/system-seed7.csv",
@@ -59,7 +59,7 @@
     "reset_during_dma": false,
     "irq_mode": false,
     "command": [
-      "/home/terrylin/work/rv32-dma-apb-soc/build/p2_soc_obj/Vsoc_system_test",
+      "/mnt/d/projects/_clean/rv32-dma-apb-soc-conv/build/p2_soc_obj/Vsoc_system_test",
       "+PROGRAM_HEX=build/p2_soc_fw/p2_dma_demo.mem",
       "+RAM_STALL_SEED=23"
     ],
@@ -76,7 +76,7 @@
     "reset_during_dma": false,
     "irq_mode": false,
     "command": [
-      "/home/terrylin/work/rv32-dma-apb-soc/build/p2_soc_obj/Vsoc_system_test",
+      "/mnt/d/projects/_clean/rv32-dma-apb-soc-conv/build/p2_soc_obj/Vsoc_system_test",
       "+PROGRAM_HEX=build/p2_soc_fw/p2_dma_demo.mem",
       "+RAM_STALL_SEED=97"
     ],
@@ -93,7 +93,7 @@
     "reset_during_dma": false,
     "irq_mode": false,
     "command": [
-      "/home/terrylin/work/rv32-dma-apb-soc/build/p2_soc_obj/Vsoc_system_test",
+      "/mnt/d/projects/_clean/rv32-dma-apb-soc-conv/build/p2_soc_obj/Vsoc_system_test",
       "+PROGRAM_HEX=build/p2_soc_fw/p2_dma_demo.mem",
       "+RAM_STALL_SEED=20260925"
     ],
@@ -110,7 +110,7 @@
     "reset_during_dma": true,
     "irq_mode": false,
     "command": [
-      "/home/terrylin/work/rv32-dma-apb-soc/build/p2_soc_obj/Vsoc_system_test",
+      "/mnt/d/projects/_clean/rv32-dma-apb-soc-conv/build/p2_soc_obj/Vsoc_system_test",
       "+PROGRAM_HEX=build/p2_soc_fw/p2_dma_demo.mem",
       "+RAM_STALL_SEED=7",
       "+RESET_DURING_DMA"
@@ -128,7 +128,7 @@
     "reset_during_dma": false,
     "irq_mode": true,
     "command": [
-      "/home/terrylin/work/rv32-dma-apb-soc/build/p2_soc_obj/Vsoc_system_test",
+      "/mnt/d/projects/_clean/rv32-dma-apb-soc-conv/build/p2_soc_obj/Vsoc_system_test",
       "+PROGRAM_HEX=build/p2_soc_fw/p2_irq_demo.mem",
       "+RAM_STALL_SEED=0",
       "+IRQ_MODE"
@@ -146,7 +146,7 @@
     "reset_during_dma": false,
     "irq_mode": true,
     "command": [
-      "/home/terrylin/work/rv32-dma-apb-soc/build/p2_soc_obj/Vsoc_system_test",
+      "/mnt/d/projects/_clean/rv32-dma-apb-soc-conv/build/p2_soc_obj/Vsoc_system_test",
       "+PROGRAM_HEX=build/p2_soc_fw/p2_irq_demo.mem",
       "+RAM_STALL_SEED=7",
       "+IRQ_MODE"

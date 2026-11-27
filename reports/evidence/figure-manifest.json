@@ -1,6 +1,6 @@
 {
   "kind": "derived from measured simulation traces; architecture is descriptive",
-  "matplotlib": "3.11.2",
+  "matplotlib": "3.6.3",
   "uart_decoded": "P2_DMA_PASS\n",
   "inputs": [
     {
@@ -9,15 +9,15 @@
     },
     {
       "path": "reports/p2_soc/system-stress/summary.json",
-      "sha256": "036d6c49d214cc9e37512f110760d51bdfb9b0b4ffb7057e32b67e38892abca8"
+      "sha256": "0694427ed00590c353500ced0269206bc58d4db2f16cca2bdf483ca130ee12fd"
     },
     {
       "path": "rtl/soc/p2_soc_top.sv",
-      "sha256": "041a37dc0877ea9c3bef13c99dd412ef4a119cabb97b7e1fb0b8d237ed4fcdfe"
+      "sha256": "f20293599423d18e98f837c04608deede649792c654823aad77f5d57e491ad5b"
     },
     {
       "path": "rtl/soc/p2_upstream_axil_fabric.sv",
-      "sha256": "6a86239754634626d4a8fe6baf79d7bba171ce5057372af31025b20696c19ff0"
+      "sha256": "bfdb89c5a007e423fa7dbfe96a83f12e91bfcac1f68a1121a752f09f1a80fb84"
     },
     {
       "path": "reports/p2_soc/upstream-manifest.json",
@@ -25,53 +25,53 @@
     },
     {
       "path": "scripts/render_evidence.py",
-      "sha256": "038fd9b7db1e78c5302e83f0cb728990a979b95c34bbaddb4c046eba41fb5b7f"
+      "sha256": "38fc31cf9bb246f34d240fbd8e3a713f02f7233cb8a56654363b272f45081eee"
     },
     {
       "path": "reports/p2_soc/verification-manifest.json",
-      "sha256": "514b86093cef7af9ddd825cd511233e308768de1dbf87713fb93ed3459e674dc"
+      "sha256": "6e427c6022349c00b143e7effb497306269aee8f534609b192280a4588cce7e7"
     }
   ],
   "outputs": [
     {
       "path": "reports/evidence/apb-waveform.png",
-      "sha256": "16c7feb420077e1af1a58ba40105077e4808663d4b24cad292a077c9d5b98aea"
+      "sha256": "d6657d3728ae78784d4dcb9615a70b0bb7221bec7a48ad5f254d112b74a26cf5"
     },
     {
       "path": "reports/evidence/apb-waveform.svg",
-      "sha256": "e096c9735e26948e9f5ea5217c66e21dba4c78cee67106617e70a94a0612a0ca"
+      "sha256": "af78e99d992ec368768ee30f0fe27d500a9ae031508226c7bae3fce50da138fb"
     },
     {
       "path": "reports/evidence/architecture.png",
-      "sha256": "bc6c433a7fbd45ca728c4afe2a42fc12e26b4ad85932b0fd230d83098d225609"
+      "sha256": "40ced4d0888152438ca5733825a134a3f065f9d0aaaea1fc1d2a75156b649359"
     },
     {
       "path": "reports/evidence/architecture.svg",
-      "sha256": "43fdb09b1205fc87f576f59164c722e42c78eeb9bb070bc080a92f25b8065fbc"
+      "sha256": "38901b01f9a74426ead7193d2f1d25c30b6e7f29c81e34868ba805c4b3742370"
     },
     {
       "path": "reports/evidence/dma-waveform.png",
-      "sha256": "8c9d4c3c25903fa4a5541198eded654eb593198b42e73d8c6250bd7b2483c0f3"
+      "sha256": "d816eaf20282d7ee13a37ee78076046ea3db950a1f46b3d2cf2c795021a3595e"
     },
     {
       "path": "reports/evidence/dma-waveform.svg",
-      "sha256": "ade9a9e53a1456330c558e7c599ae8dc7fb98992edfa79a2ebc66b5e9a7f0358"
+      "sha256": "4812725f552abc3d8381514cceef7a074632f373ba9b07b6b87a335d9c000bfa"
     },
     {
       "path": "reports/evidence/system-regression.png",
-      "sha256": "388c1cdd1be6a8bfdd536516fac37bb26fd2222b3da94b05241a1b9128b3df8b"
+      "sha256": "03a5162450fccaf13a5fe8dbea183711d988b3483870f4d2d16b4fab587024c3"
     },
     {
       "path": "reports/evidence/system-regression.svg",
-      "sha256": "819ff40f42228a5b4307af621114fdd89b20fb8445e5837c52198a537130af88"
+      "sha256": "0274fd511afa5fbe028cf7e0129fbc9be2db3a03d06ab2ee3a12d0ac539d49f8"
     },
     {
       "path": "reports/evidence/uart-evidence.png",
-      "sha256": "d4988942cd9cb02ccd16e95b83cc86c7cc73e682dd6a08eec3a682cac11c5edb"
+      "sha256": "2af7208ec1cdb20adbd4e4a66d6b4448eb0a8416f302317245eda0dd5d28974a"
     },
     {
       "path": "reports/evidence/uart-evidence.svg",
-      "sha256": "31e2b7189079ec13f150d37c57f6ad31fe27236de6b3cc2355efc926f341d520"
+      "sha256": "2101e827f7aa34d9b277a6d51c404b34c29c1393a9b5df876ea3adead7ae0ad1"
     }
   ]
 }

@@ -70,12 +70,11 @@ axicb_sources=(
   "$upstream_dir/dep/axi-crossbar/rtl/axicb_crossbar_lite_top.sv"
 )
 
-verilator_args=( --timing --assert --trace --trace-depth 2 -Wall -Wno-fatal \
+common_args=( --timing --assert -Wall -Wno-fatal \
   -DFRISCV_SIM -DP2_PROTOCOL_CHECKS \
   -I"$upstream_dir/rtl" \
   -I"$upstream_dir/dep/axi-crossbar/rtl" \
   -Ithird_party/friscv/dep/svlogger \
-  --top-module soc_system_test --Mdir build/p2_soc_obj \
   rtl/soc/p2_axil_if.sv \
   "${friscv_sources[@]}" \
   "${axicb_sources[@]}" \
@@ -83,8 +82,15 @@ verilator_args=( --timing --assert --trace --trace-depth 2 -Wall -Wno-fatal \
   rtl/soc/p2_upstream_axil_fabric.sv \
   rtl/soc/p2_dma.sv \
   rtl/soc/p2_axil_apb_bridge.sv \
+  rtl/soc/p2_apb_mux.sv \
+  rtl/soc/p2_conv_datapath.sv \
+  rtl/soc/p2_conv_accel.sv \
   rtl/soc/p2_soc_top.sv \
-  tb/soc_protocol_checker.sv tb/soc_ram_model.sv tb/soc_system_test.sv
+  tb/soc_protocol_checker.sv tb/soc_ram_model.sv
+)
+verilator_args=( --trace --trace-depth 2 \
+  --top-module soc_system_test --Mdir build/p2_soc_obj \
+  "${common_args[@]}" tb/soc_system_test.sv
 )
 verilator --lint-only "${verilator_args[@]}" > reports/p2_soc/system-lint.log 2>&1
 python3 scripts/check_warnings.py system reports/p2_soc/system-lint.log
@@ -92,3 +98,20 @@ verilator --binary -j 4 "${verilator_args[@]}" \
   > reports/p2_soc/system-build.log 2>&1
 
 python3 scripts/run_system_matrix.py
+
+# Second top level: the same SoC running the convolution accelerator firmware.
+python3 scripts/conv_model.py firmware --out-dir build/conv_vectors \
+  > reports/p2_soc/conv-firmware-vectors.log
+conv_args=( --top-module soc_conv_system_test --Mdir build/p2_conv_soc_obj \
+  "${common_args[@]}" tb/soc_conv_system_test.sv
+)
+verilator --lint-only "${conv_args[@]}" > reports/p2_soc/conv-system-lint.log 2>&1
+# The reviewed warning inventory covers the first top level. Here the new
+# sources must simply be free of diagnostics.
+if grep -E '%(Warning|Error)' reports/p2_soc/conv-system-lint.log \
+     | grep -Eq 'p2_conv_|p2_apb_mux|soc_conv_system_test'; then
+  echo "CONV_SYSTEM_LINT_FAIL"; exit 1
+fi
+verilator --binary -j 4 "${conv_args[@]}" \
+  > reports/p2_soc/conv-system-build.log 2>&1
+python3 scripts/run_conv_matrix.py
