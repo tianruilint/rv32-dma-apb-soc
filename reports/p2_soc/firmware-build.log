@@ -1,4 +1,4 @@
-make[1]: Entering directory '/home/terrylin/work/rv32-dma-apb-soc/firmware/soc'
+make[1]: Entering directory '/mnt/d/projects/_clean/rv32-dma-apb-soc-conv/firmware/soc'
 mkdir -p ../../build/p2_soc_fw
 riscv64-unknown-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -mcmodel=medany -msmall-data-limit=0 -c crt0.S -o ../../build/p2_soc_fw/crt0.o
 riscv64-unknown-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -mcmodel=medany -msmall-data-limit=0 -O2 -ffreestanding -fno-builtin -fno-pic -fno-pie -Wall -Wextra -Werror -std=c11 -c main.c -o ../../build/p2_soc_fw/main.o
@@ -13,5 +13,17 @@ riscv64-unknown-elf-objdump -d ../../build/p2_soc_fw/p2_irq_demo.elf > ../../bui
 riscv64-unknown-elf-objcopy -O binary ../../build/p2_soc_fw/p2_irq_demo.elf ../../build/p2_soc_fw/p2_irq_demo.bin
 python3 bin_to_mem128.py ../../build/p2_soc_fw/p2_irq_demo.bin ../../build/p2_soc_fw/p2_irq_demo.mem --base 0x10000
 MEM128_OK base=0x00010000 bytes=1344 words=84
-rm ../../build/p2_soc_fw/p2_irq_demo.bin ../../build/p2_soc_fw/p2_dma_demo.bin
-make[1]: Leaving directory '/home/terrylin/work/rv32-dma-apb-soc/firmware/soc'
+riscv64-unknown-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -mcmodel=medany -msmall-data-limit=0 -O2 -ffreestanding -fno-builtin -fno-pic -fno-pie -Wall -Wextra -Werror -std=c11 -c conv_main.c -o ../../build/p2_soc_fw/conv_main.o
+riscv64-unknown-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -mcmodel=medany -msmall-data-limit=0 -nostdlib -nostartfiles -static -Wl,--no-relax,--fatal-warnings -T linker.ld -Wl,-Map,../../build/p2_soc_fw/p2_conv_demo.map ../../build/p2_soc_fw/crt0.o ../../build/p2_soc_fw/conv_main.o -o ../../build/p2_soc_fw/p2_conv_demo.elf
+riscv64-unknown-elf-objdump -d ../../build/p2_soc_fw/p2_conv_demo.elf > ../../build/p2_soc_fw/p2_conv_demo.dis
+riscv64-unknown-elf-objcopy -O binary ../../build/p2_soc_fw/p2_conv_demo.elf ../../build/p2_soc_fw/p2_conv_demo.bin
+python3 bin_to_mem128.py ../../build/p2_soc_fw/p2_conv_demo.bin ../../build/p2_soc_fw/p2_conv_demo.mem --base 0x10000
+MEM128_OK base=0x00010000 bytes=1600 words=100
+riscv64-unknown-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -mcmodel=medany -msmall-data-limit=0 -O2 -ffreestanding -fno-builtin -fno-pic -fno-pie -Wall -Wextra -Werror -std=c11 -DP2_INTERRUPT_DEMO -c conv_main.c -o ../../build/p2_soc_fw/conv_main_irq.o
+riscv64-unknown-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -mcmodel=medany -msmall-data-limit=0 -nostdlib -nostartfiles -static -Wl,--no-relax,--fatal-warnings -T linker.ld -Wl,-Map,../../build/p2_soc_fw/p2_conv_irq_demo.map ../../build/p2_soc_fw/crt0.o ../../build/p2_soc_fw/conv_main_irq.o -o ../../build/p2_soc_fw/p2_conv_irq_demo.elf
+riscv64-unknown-elf-objdump -d ../../build/p2_soc_fw/p2_conv_irq_demo.elf > ../../build/p2_soc_fw/p2_conv_irq_demo.dis
+riscv64-unknown-elf-objcopy -O binary ../../build/p2_soc_fw/p2_conv_irq_demo.elf ../../build/p2_soc_fw/p2_conv_irq_demo.bin
+python3 bin_to_mem128.py ../../build/p2_soc_fw/p2_conv_irq_demo.bin ../../build/p2_soc_fw/p2_conv_irq_demo.mem --base 0x10000
+MEM128_OK base=0x00010000 bytes=2096 words=131
+rm ../../build/p2_soc_fw/p2_conv_irq_demo.bin ../../build/p2_soc_fw/p2_irq_demo.bin ../../build/p2_soc_fw/p2_dma_demo.bin ../../build/p2_soc_fw/p2_conv_demo.bin
+make[1]: Leaving directory '/mnt/d/projects/_clean/rv32-dma-apb-soc-conv/firmware/soc'

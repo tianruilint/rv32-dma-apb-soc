@@ -4,7 +4,9 @@
 
 // P2-owned SoC integration. The FRISCV CPU/IO are attributed third-party IP.
 // The external RAM interface allows a simulation model or a future memory IP.
-module p2_soc_top (
+module p2_soc_top #(
+    parameter int CONV_LANES = 4
+)(
     input  wire logic        clk,
     input  wire logic        rst,
     input  wire logic        rtc,
@@ -42,6 +44,11 @@ module p2_soc_top (
     wire logic [31:0] apb_pwdata, apb_prdata;
     wire logic [3:0] apb_pstrb;
     wire logic apb_pready, apb_pslverr;
+    // APB completers behind the bridge: the timer and the convolution accelerator.
+    wire logic timer_psel, timer_pready, timer_pslverr;
+    wire logic conv_psel, conv_pready, conv_pslverr;
+    wire logic [31:0] timer_prdata, conv_prdata;
+    wire logic conv_irq;
     // Kept available for waveform inspection; the SoC has no debug output port.
     wire logic [1023:0] unused_cpu_debug;
 
@@ -55,21 +62,6 @@ module p2_soc_top (
     assign initiator[0].wdata = '0;
     assign initiator[0].wstrb = '0;
     assign initiator[0].bready = 1'b1;
-
-    // The fourth upstream crossbar source is reserved and inactive.
-    assign initiator[3].awvalid = 1'b0;
-    assign initiator[3].awaddr = '0;
-    assign initiator[3].awprot = '0;
-    assign initiator[3].awid = '0;
-    assign initiator[3].wvalid = 1'b0;
-    assign initiator[3].wdata = '0;
-    assign initiator[3].wstrb = '0;
-    assign initiator[3].bready = 1'b1;
-    assign initiator[3].arvalid = 1'b0;
-    assign initiator[3].araddr = '0;
-    assign initiator[3].arprot = '0;
-    assign initiator[3].arid = '0;
-    assign initiator[3].rready = 1'b1;
 
     friscv_rv32i_core #(
         .ILEN(32),
@@ -92,7 +84,7 @@ module p2_soc_top (
         .IO_MAP(UNCACHED_MAP)
     ) cpu (
         .aclk(clk), .aresetn(~rst), .srst(rst),
-        .ext_irq(dma_irq | timer_irq_out),
+        .ext_irq(dma_irq | timer_irq_out | conv_irq),
         .sw_irq(io_sw_irq), .timer_irq(io_timer_irq),
         .status(cpu_status), .dbg_regs(unused_cpu_debug),
         .imem_arvalid(initiator[0].arvalid),
@@ -146,12 +138,46 @@ module p2_soc_top (
         .pready(apb_pready), .prdata(apb_prdata), .pslverr(apb_pslverr)
     );
 
+    p2_apb_mux #(
+        .S0_BASE(32'h0010_0080), .S0_SIZE(32'h10),
+        .S1_BASE(32'h0010_00C0), .S1_SIZE(32'h40)
+    ) apb_mux (
+        .paddr(apb_paddr), .psel(apb_psel), .penable(apb_penable),
+        .pready(apb_pready), .prdata(apb_prdata), .pslverr(apb_pslverr),
+        .psel0(timer_psel), .pready0(timer_pready),
+        .prdata0(timer_prdata), .pslverr0(timer_pslverr),
+        .psel1(conv_psel), .pready1(conv_pready),
+        .prdata1(conv_prdata), .pslverr1(conv_pslverr)
+    );
+
     p2_apb_timer #(.BASE_ADDR(32'h0010_0080)) timer (
         .clk(clk), .rst(rst),
-        .paddr(apb_paddr), .psel(apb_psel), .penable(apb_penable),
+        .paddr(apb_paddr), .psel(timer_psel), .penable(apb_penable),
         .pwrite(apb_pwrite), .pwdata(apb_pwdata), .pstrb(apb_pstrb),
-        .pready(apb_pready), .prdata(apb_prdata), .pslverr(apb_pslverr),
+        .pready(timer_pready), .prdata(timer_prdata), .pslverr(timer_pslverr),
         .irq(timer_irq_out)
+    );
+
+    // Registers on APB, image data through crossbar source 3 (RAM only).
+    p2_conv_accel #(.BASE_ADDR(32'h0010_00C0), .LANES(CONV_LANES)) conv (
+        .clk(clk), .rst(rst),
+        .paddr(apb_paddr), .psel(conv_psel), .penable(apb_penable),
+        .pwrite(apb_pwrite), .pwdata(apb_pwdata), .pstrb(apb_pstrb),
+        .pready(conv_pready), .prdata(conv_prdata), .pslverr(conv_pslverr),
+        .m_arvalid(initiator[3].arvalid), .m_arready(initiator[3].arready),
+        .m_araddr(initiator[3].araddr), .m_arprot(initiator[3].arprot),
+        .m_arid(initiator[3].arid),
+        .m_rvalid(initiator[3].rvalid), .m_rready(initiator[3].rready),
+        .m_rdata(initiator[3].rdata), .m_rresp(initiator[3].rresp),
+        .m_rid(initiator[3].rid),
+        .m_awvalid(initiator[3].awvalid), .m_awready(initiator[3].awready),
+        .m_awaddr(initiator[3].awaddr), .m_awprot(initiator[3].awprot),
+        .m_awid(initiator[3].awid),
+        .m_wvalid(initiator[3].wvalid), .m_wready(initiator[3].wready),
+        .m_wdata(initiator[3].wdata), .m_wstrb(initiator[3].wstrb),
+        .m_bvalid(initiator[3].bvalid), .m_bready(initiator[3].bready),
+        .m_bresp(initiator[3].bresp), .m_bid(initiator[3].bid),
+        .irq(conv_irq)
     );
 
     friscv_io_subsystem #(

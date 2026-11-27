@@ -5,8 +5,9 @@
 // P2 integration glue for the unmodified MIT-licensed FRISCV dependency
 // third_party/friscv/dep/axi-crossbar/rtl/axicb_crossbar_lite_top.sv.
 // The upstream crossbar provides routing, arbitration and response paths.
-// s_axi[0]=CPU instruction, [1]=CPU data, [2]=DMA, [3]=idle.
-// m_axi[0]=RAM, [1]=FRISCV IO, [2]=DMA registers, [3]=APB timer.
+// s_axi[0]=CPU instruction, [1]=CPU data, [2]=DMA, [3]=convolution accelerator.
+// m_axi[0]=RAM, [1]=FRISCV IO, [2]=DMA registers, [3]=APB bridge (timer and
+// convolution accelerator registers).
 module p2_upstream_axil_fabric (
     input wire logic clk,
     input wire logic rst,
@@ -36,7 +37,7 @@ module p2_upstream_axil_fabric (
         .MST2_ROUTES(4'b0001),
         .MST2_ID_MASK(8'h20),
         .MST3_OSTDREQ_NUM(0),
-        .MST3_ROUTES(4'b0000),
+        .MST3_ROUTES(4'b0001),
         .MST3_ID_MASK(8'h40),
         .SLV0_START_ADDR(32'h0000_0000),
         .SLV0_END_ADDR(32'h000f_ffff),
@@ -51,7 +52,7 @@ module p2_upstream_axil_fabric (
         .SLV2_OSTDREQ_NUM(0),
         .SLV2_KEEP_BASE_ADDR(1),
         .SLV3_START_ADDR(32'h0010_0080),
-        .SLV3_END_ADDR(32'h0010_00bf),
+        .SLV3_END_ADDR(32'h0010_00ff),
         .SLV3_OSTDREQ_NUM(0),
         .SLV3_KEEP_BASE_ADDR(1)
     ) upstream_crossbar (

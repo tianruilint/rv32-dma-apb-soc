@@ -1,6 +1,6 @@
 # Simulation evidence
 
-Latest generation: **2026-10-06**, using the CSV traces from the same day's
+Latest generation: **2026-11-16**, using the CSV traces from the same day's
 complete release regression. The
 [verification manifest](../p2_soc/verification-manifest.json) binds the source
 and regression outputs; the figure manifest below binds those inputs to the

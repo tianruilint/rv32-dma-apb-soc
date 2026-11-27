@@ -425,45 +425,37 @@
   122 |         input  wire  [AXI_RUSER_W   -1:0] o_ruser
       |                                           ^~~~~~~
 %Warning-UNUSEDPARAM: build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv:25:19: Parameter is not used: 'TIMEOUT_ENABLE'
-                                                                                               : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[2].slv_switch'
+                                                                                               : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[3].slv_switch'
    25 |         parameter TIMEOUT_ENABLE = 1,
       |                   ^~~~~~~~~~~~~~
 %Warning-UNUSEDSIGNAL: build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv:111:28: Signal is not used: 'slv1_start_addr'
-                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[2].slv_switch'
+                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[3].slv_switch'
   111 |     logic [AXI_ADDR_W-1:0] slv1_start_addr = SLV1_START_ADDR[0+:AXI_ADDR_W];
       |                            ^~~~~~~~~~~~~~~
 %Warning-UNUSEDSIGNAL: build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv:112:28: Signal is not used: 'slv1_end_addr'
-                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[2].slv_switch'
+                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[3].slv_switch'
   112 |     logic [AXI_ADDR_W-1:0] slv1_end_addr =   SLV1_END_ADDR[0+:AXI_ADDR_W];
       |                            ^~~~~~~~~~~~~
 %Warning-UNUSEDSIGNAL: build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv:113:28: Signal is not used: 'slv2_start_addr'
-                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[2].slv_switch'
+                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[3].slv_switch'
   113 |     logic [AXI_ADDR_W-1:0] slv2_start_addr = SLV2_START_ADDR[0+:AXI_ADDR_W];
       |                            ^~~~~~~~~~~~~~~
 %Warning-UNUSEDSIGNAL: build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv:114:28: Signal is not used: 'slv2_end_addr'
-                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[2].slv_switch'
+                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[3].slv_switch'
   114 |     logic [AXI_ADDR_W-1:0] slv2_end_addr =   SLV2_END_ADDR[0+:AXI_ADDR_W];
       |                            ^~~~~~~~~~~~~
 %Warning-UNUSEDSIGNAL: build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv:115:28: Signal is not used: 'slv3_start_addr'
-                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[2].slv_switch'
+                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[3].slv_switch'
   115 |     logic [AXI_ADDR_W-1:0] slv3_start_addr = SLV3_START_ADDR[0+:AXI_ADDR_W];
       |                            ^~~~~~~~~~~~~~~
 %Warning-UNUSEDSIGNAL: build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv:116:28: Signal is not used: 'slv3_end_addr'
-                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[2].slv_switch'
+                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[3].slv_switch'
   116 |     logic [AXI_ADDR_W-1:0] slv3_end_addr =   SLV3_END_ADDR[0+:AXI_ADDR_W];
       |                            ^~~~~~~~~~~~~
 %Warning-UNUSEDSIGNAL: build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv:134:28: Signal is not used: 'routes'
-                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[2].slv_switch'
+                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[3].slv_switch'
   134 |     logic [SLV_NB    -1:0] routes = MST_ROUTES;
       |                            ^~~~~~
-%Warning-UNUSEDSIGNAL: build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv:109:28: Signal is not used: 'slv0_start_addr'
-                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[3].slv_switch'
-  109 |     logic [AXI_ADDR_W-1:0] slv0_start_addr = SLV0_START_ADDR[0+:AXI_ADDR_W];
-      |                            ^~~~~~~~~~~~~~~
-%Warning-UNUSEDSIGNAL: build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_slv_switch.sv:110:28: Signal is not used: 'slv0_end_addr'
-                                                                                                 : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.SLV_SWITCHS_GEN[3].slv_switch'
-  110 |     logic [AXI_ADDR_W-1:0] slv0_end_addr =   SLV0_END_ADDR[0+:AXI_ADDR_W];
-      |                            ^~~~~~~~~~~~~
 %Warning-UNUSEDPARAM: build/p2_upstream_hardened/dep/axi-crossbar/rtl/axicb_mst_switch.sv:13:19: Parameter is not used: 'AXI_DATA_W'
                                                                                                : ... note: In instance 'soc_upstream_xbar_tb.dut.upstream_crossbar.axi4lite_crossbar_inst.switchs.MST_SWITCHS_GEN[3].mst_switch'
    13 |         parameter AXI_DATA_W = 8,
@@ -489,5 +481,5 @@
    50 |     logic p3 = REQ3_PRIORITY;
       |           ^~
 - V e r i l a t i o n   R e p o r t: Verilator 5.050 2026-07-01 rev v5.050
-- Verilator: Built from 1.903 MB sources in 24 modules, into 1.582 MB in 12 C++ files needing 0.000 MB
-- Verilator: Walltime 0.254 s (elab=0.037, cvt=0.173, bld=0.000); cpu 0.254 s on 1 threads; allocated 43.590 MB
+- Verilator: Built from 1.903 MB sources in 24 modules, into 1.676 MB in 12 C++ files needing 0.000 MB
+- Verilator: Walltime 2.687 s (elab=0.160, cvt=0.804, bld=0.000); cpu 1.064 s on 1 threads; allocated 43.664 MB

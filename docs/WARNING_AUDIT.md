@@ -25,12 +25,12 @@ these change behaviour on a valid path.
 
 ## The gate
 
-After the fixes, the patched system build has 481 diagnostics and the
-crossbar test has 142:
+After the fixes, the patched system build has 479 diagnostics and the
+crossbar test has 140:
 
 | Category | System | Crossbar | Meaning |
 | --- | ---: | ---: | --- |
-| UNUSEDSIGNAL | 218 | 47 | fields unused in this configuration |
+| UNUSEDSIGNAL | 216 | 45 | fields unused in this configuration |
 | PINCONNECTEMPTY | 161 | 84 | outputs left unconnected on purpose |
 | UNUSEDPARAM | 50 | 11 | parameters for other configurations |
 | GENUNNAMED / UNUSEDGENVAR / VARHIDDEN | 27 | 0 | naming style |
@@ -53,3 +53,10 @@ python3 scripts/test_warning_gate.py   # 4 negative tests the gate must reject
 When the IRQ fix changed `friscv_control.sv`, the gate rejected its new
 source hash. The 481 diagnostics were unchanged, so only that one hash was
 updated.
+
+When the convolution accelerator took crossbar source 3, that source gained
+a route to the RAM target. Two UNUSEDSIGNAL entries for its target-0 address
+range (`slv0_start_addr`, `slv0_end_addr`) were no longer emitted, and the
+gate rejected them as stale in both profiles. They were removed, taking the
+crossbar total from 142 to 140 and the system total from
+481 to 479. The new accelerator sources add no diagnostics.

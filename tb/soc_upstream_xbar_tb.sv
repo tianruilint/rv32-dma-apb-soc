@@ -218,7 +218,10 @@ module soc_upstream_xbar_tb;
         read_case(1, 32'h0010_0044, 8'h12, 2, 0);
         if (last_araddr[2] !== 32'h0010_0044) $fatal(1, "DMA address changed");
         read_case(1, 32'h0010_0088, 8'h13, 3, 0);
+        read_case(1, 32'h0010_00c4, 8'h13, 3, 0);
+        if (last_araddr[3] !== 32'h0010_00c4) $fatal(1, "accelerator register address changed");
         read_case(2, 32'h000c_0000, 8'h20, 0, 1);
+        read_case(3, 32'h000c_0800, 8'h40, 0, 1);
 
         // Both independent write channels reach every legal destination.
         write_case(1, 32'h0000_0100, 8'h14, 0, 128'h1234, 16'h000f, 2);
@@ -226,7 +229,9 @@ module soc_upstream_xbar_tb;
         if (last_awaddr[1] !== 32'h4) $fatal(1, "IO write offset wrong");
         write_case(1, 32'h0010_0048, 8'h16, 2, 128'h9abc, 16'h0f00, 0);
         write_case(1, 32'h0010_008c, 8'h17, 3, 128'hdef0, 16'hf000, 0);
+        write_case(1, 32'h0010_00c8, 8'h17, 3, 128'h0bad, 16'h0f00, 0);
         write_case(2, 32'h000c_1000, 8'h20, 0, 128'h55aa, 16'hffff, 1);
+        write_case(3, 32'h000c_0810, 8'h40, 0, 128'haa55, 16'hffff, 1);
 
         // W before AW, then AW before W; destination stalls each half.
         counts_before = target_aw_count[0];
@@ -342,8 +347,11 @@ module soc_upstream_xbar_tb;
         expect_r(0, 8'h83, 2'b11, '0, 1);
         send_ar(2, 32'h0010_0040, 8'h20);
         expect_r(2, 8'h20, 2'b11, '0, 0);
-        send_ar(1, 32'h0010_00c0, 8'h1e);
+        send_ar(1, 32'h0010_0100, 8'h1e);
         expect_r(1, 8'h1e, 2'b11, '0, 0);
+        // The accelerator's port reaches RAM only, like the DMA's.
+        send_ar(3, 32'h0010_00c0, 8'h40);
+        expect_r(3, 8'h40, 2'b11, '0, 0);
         if (counts_before != target_ar_count[0] + target_ar_count[1] +
                              target_ar_count[2] + target_ar_count[3])
             $fatal(1, "invalid read reached target");

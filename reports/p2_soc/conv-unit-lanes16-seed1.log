@@ -1,0 +1,16 @@
+GROUP registers PASS
+GROUP vectors_nostall PASS jobs=59
+GROUP vectors_stall PASS jobs=59
+GROUP illegal_config PASS
+GROUP busy_rules PASS
+GROUP bus_errors PASS
+GROUP reset_mid_job PASS
+GROUP irq PASS
+GROUP w1c_collision PASS before=3 same_cycle=1 after=5
+CONV_PERF lanes=16 w=64 h=32 pixels=2048 cycles=1568
+PASS soc_conv_tb 10 groups lanes=16 jobs=140 aw_first=489 w_first=208 together=1397
+- tb/soc_conv_tb.sv:717: Verilog $finish
+PROTOCOL_COUNTS conv_mem AR/R=160/160 AW/B=160/160 stalls AW/W/AR/B/R=0/0/0/0/0
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 403us; walltime 0.176 s; speed 2.292 ms/s
+- Verilator: cpu 0.093 s on 1 threads; allocated 9 MB

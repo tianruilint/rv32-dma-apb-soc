@@ -1,13 +1,26 @@
-.PHONY: verify p2-ip-units p2-ip-stress upstream-crossbar io-red-green cache-red-green cpu-fault-red-green soc-system warning-gate-selftest upstream-regression crossbar-monitor-red-green checker-selftest evidence
+.PHONY: verify conv-units conv-mutants conv-uvm p2-ip-units p2-ip-stress upstream-crossbar io-red-green cache-red-green cpu-fault-red-green soc-system warning-gate-selftest upstream-regression crossbar-monitor-red-green checker-selftest evidence
 .NOTPARALLEL:
 
-verify: checker-selftest p2-ip-units p2-ip-stress upstream-crossbar io-red-green cache-red-green cpu-fault-red-green soc-system warning-gate-selftest upstream-regression crossbar-monitor-red-green
+verify: checker-selftest p2-ip-units p2-ip-stress conv-units upstream-crossbar io-red-green cache-red-green cpu-fault-red-green soc-system warning-gate-selftest upstream-regression crossbar-monitor-red-green
 
 p2-ip-units:
 	bash scripts/run_soc_units.sh
 
 p2-ip-stress:
 	bash scripts/run_ip_stress.sh
+
+# Convolution accelerator: model self-test, APB decoder test, lint and the
+# unit testbench for LANES = 1, 2, 4, 8, 16 with three seeds each.
+conv-units:
+	bash scripts/run_conv_units.sh
+
+# Optional, not part of verify: 27 one-line RTL mutants against the unit
+# testbench, and the UVM environment (needs UVM_HOME and z3 or cvc5).
+conv-mutants:
+	python3 scripts/conv_mutants.py
+
+conv-uvm:
+	bash dv/uvm/conv_accel/run_regression.sh
 
 upstream-crossbar:
 	bash scripts/run_upstream_xbar.sh
