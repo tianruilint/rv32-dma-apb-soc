@@ -103,6 +103,11 @@ the exact source files, patches and raw results.
 - Unit/stress tests for the DMA, bridge and timer against independent
   reference models, with random wait states, backpressure, reset and error
   injection (3 seeds).
+- A UVM environment for the APB timer ([dv/uvm/apb_timer](dv/uvm/apb_timer/README.md)):
+  a reusable APB agent, a cycle-aligned scoreboard that checks every read,
+  PSLVERR and IRQ edge, and functional coverage. 60/60 runs pass on
+  Verilator with 100 % bus and event coverage, and all 5 injected RTL bugs
+  are caught.
 - 9 firmware-driven system scenarios on Verilator: baseline, 5 random-delay
   seeds, reset during DMA, and 2 interrupt scenarios.
 - A protocol checker on 8 bus interfaces: payload and VALID must stay stable
